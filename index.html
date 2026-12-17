@@ -1,103 +1,452 @@
 
-<section id="about" class="about-section">
-  <div class="about-container">
+<!DOCTYPE html>
+<html lang="en">
 
-    <div class="about-heading">
-      <span class="section-tag">GET TO KNOW ME</span>
-      <h2>About <span>Me</span></h2>
-      <p>Beyond my professional journey – my passion,
-         values, interests and community contributions.</p>
-    </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <div class="about-intro">
-      <div class="about-intro-text">
-        <h3>Hello, I'm <span>Sudhirn Rai</span></h3>
-        <h4>Quality Engineering Professional & Community Builder</h4>
+    <title>About Me | Sudhirn Rai</title>
+
+    <meta name="description"
+          content="Learn about Sudhirn Rai, Quality Engineering Professional and Community Builder.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- About Page CSS -->
+    <style>
+
+        .about-section {
+            padding: 80px 7%;
+            background: linear-gradient(135deg, #101a31, #172541);
+            min-height: 100vh;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .about-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: #06b6d4;
+            background: rgba(6,182,212,0.12);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .about-heading h2 {
+            font-size: 42px;
+            margin: 20px 0 10px;
+            color: white;
+        }
+
+        .about-heading h2 span {
+            color: #06b6d4;
+        }
+
+        .about-heading p {
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .about-intro {
+            background: linear-gradient(135deg, #26395e, #312e68);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 45px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .about-intro h3 {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .about-intro h3 span {
+            color: #06b6d4;
+        }
+
+        .about-intro h4 {
+            color: #c084fc;
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .about-intro p {
+            color: #dbeafe;
+            margin-bottom: 15px;
+            line-height: 1.9;
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .about-card {
+            background: #1c2b49;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: #06b6d4;
+            box-shadow: 0 15px 30px rgba(6,182,212,0.12);
+        }
+
+        .about-card i {
+            font-size: 32px;
+            color: #06b6d4;
+            margin-bottom: 20px;
+        }
+
+        .about-card h3 {
+            color: white;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .desi-card {
+            background: linear-gradient(135deg, #312e68, #164e63);
+            border-color: rgba(6,182,212,0.3);
+        }
+
+        .desi-card i {
+            color: #fbbf24;
+        }
+
+        .about-philosophy {
+            margin-top: 55px;
+            padding: 40px;
+            text-align: center;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #4338ca, #7e22ce);
+            box-shadow: 0 15px 35px rgba(99,102,241,0.2);
+        }
+
+        .about-philosophy i {
+            font-size: 35px;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .about-philosophy h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .about-philosophy p {
+            color: white;
+            font-size: 17px;
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 900px) {
+            .about-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .about-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .about-heading h2 {
+                font-size: 32px;
+            }
+
+            .about-intro {
+                padding: 25px;
+            }
+
+            .about-philosophy {
+                padding: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+
+            <a href="../index.html" class="logo">
+                Sudhirn Rai.
+            </a>
+
+            <div class="menu-toggle">☰</div>
+
+            <ul class="nav-menu">
+
+                <li><a href="../index.html#home">Home</a></li>
+
+                <li><a href="pages/about.html">About</a></li>
+
+                <li><a href="../index.html#skills">Skills</a></li>
+
+                <li><a href="../index.html#experience">Experience</a></li>
+
+                <li><a href="projects.html">Projects</a></li>
+
+                <li><a href="education.html">Education</a></li>
+
+                <li><a href="../index.html#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section">
+
+        <div class="about-container">
+
+            <div class="about-heading">
+
+                <span class="section-tag">
+                    GET TO KNOW ME
+                </span>
+
+                <h2>About <span>Me</span></h2>
+
+                <p>
+                    Beyond my professional journey – my passion,
+                    values, interests and community contributions.
+                </p>
+
+            </div>
+
+
+            <!-- INTRODUCTION -->
+            <div class="about-intro">
+
+                <div class="about-intro-text">
+
+                    <h3>Hello, I'm <span>Sudhirn Rai</span></h3>
+
+                    <h4>
+                        Quality Engineering Professional & Community Builder
+                    </h4>
+
+                    <p>
+                        I am a passionate, positive and people-oriented
+                        professional with a strong interest in technology,
+                        innovation, quality engineering and continuous learning.
+                        I believe in combining professional excellence with
+                        strong personal values and meaningful relationships.
+                    </p>
+
+                    <p>
+                        I enjoy solving complex problems, exploring new
+                        technologies, working with teams and making a positive
+                        contribution wherever I go.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ABOUT CARDS -->
+            <div class="about-cards">
+
+
+                <!-- Professional Journey -->
+                <div class="about-card">
+
+                    <i class="fa-solid fa-laptop-code"></i>
+
+                    <h3>Professional Journey</h3>
+
+                    <p>
+                        Experienced in Quality Assurance, Quality Engineering,
+                        Cypress, Playwright, API testing, CI/CD and AI-supported
+                        Spec-Driven Development.
+                    </p>
+
+                </div>
+
+
+                <!-- Leadership -->
+                <div class="about-card">
+
+                    <i class="fa-solid fa-people-group"></i>
+
+                    <h3>Leadership & Community</h3>
+
+                    <p>
+                        I enjoy bringing people together, supporting teams,
+                        sharing knowledge and building meaningful connections.
+                    </p>
+
+                </div>
+
+
+                <!-- DesiSangam -->
+                <div class="about-card desi-card">
+
+                    <i class="fa-solid fa-handshake-angle"></i>
+
+                    <h3>Founder – DesiSangam</h3>
+
+                    <p>
+                        As a founder of DesiSangam, I have contributed to
+                        connecting the Indian community in Sweden through
+                        cultural celebrations, festivals and social activities.
+                    </p>
+
+                </div>
+
+
+                <!-- Personal Interests -->
+                <div class="about-card">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <h3>Personal Interests</h3>
+
+                    <p>
+                        Cricket, travelling, cultural activities, social
+                        gatherings, friendships and spending quality time
+                        with family.
+                    </p>
+
+                </div>
+
+
+                <!-- Values -->
+                <div class="about-card">
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                    <h3>My Values</h3>
+
+                    <p>
+                        Honesty, respect, teamwork, humility, continuous
+                        learning and helping others grow.
+                    </p>
+
+                </div>
+
+
+                <!-- Vision -->
+                <div class="about-card">
+
+                    <i class="fa-solid fa-rocket"></i>
+
+                    <h3>My Vision</h3>
+
+                    <p>
+                        To embrace new challenges, explore innovation,
+                        develop new skills and create a positive impact
+                        professionally and personally.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHILOSOPHY -->
+            <div class="about-philosophy">
+
+                <i class="fa-solid fa-quote-left"></i>
+
+                <h3>My Philosophy</h3>
+
+                <p>
+                    Keep learning, stay humble, build meaningful connections,
+                    embrace challenges, and always try to make a positive difference.
+                </p>
+
+            </div>
+
+
+            <!-- BACK HOME -->
+            <div class="back-home">
+
+                <a href="../index.html" class="btn btn-primary">
+                    <i class="fa-solid fa-house"></i>
+                    Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
         <p>
-          I am a passionate, positive and people-oriented
-          professional with a strong interest in technology,
-          innovation, quality engineering and continuous learning.
-          I believe in combining professional excellence with
-          strong personal values and meaningful relationships.
+            © <span id="year"></span> Sudhirn Rai.
+            All Rights Reserved.
         </p>
+
         <p>
-          I enjoy solving complex problems, exploring new
-          technologies, working with teams and making a positive
-          contribution wherever I go.
+            Quality Engineering | Technology | Community
         </p>
-      </div>
-    </div>
 
-    <div class="about-cards">
+    </footer>
 
-      <div class="about-card">
-        <i class="fa-solid fa-laptop-code"></i>
-        <h3>Professional Journey</h3>
-        <p>
-          Experienced in Quality Assurance, Quality Engineering,
-          Cypress, Playwright, API testing, CI/CD and AI-supported
-          Spec-Driven Development.
-        </p>
-      </div>
 
-      <div class="about-card">
-        <i class="fa-solid fa-people-group"></i>
-        <h3>Leadership & Community</h3>
-        <p>
-          I enjoy bringing people together, supporting teams,
-          sharing knowledge and building meaningful connections.
-        </p>
-      </div>
+    <!-- JAVASCRIPT -->
+    <script src="../js/script.js"></script>
 
-      <div class="about-card desi-card">
-        <i class="fa-solid fa-handshake-angle"></i>
-        <h3>Founder – DesiSangam</h3>
-        <p>
-          As a founder of DesiSangam, I have contributed to
-          connecting the Indian community in Sweden through
-          cultural celebrations, festivals and social activities.
-        </p>
-      </div>
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
 
-      <div class="about-card">
-        <i class="fa-solid fa-heart"></i>
-        <h3>Personal Interests</h3>
-        <p>
-          Cricket, travelling, cultural activities, social
-          gatherings, friendships and spending quality time
-          with family.
-        </p>
-      </div>
+</body>
 
-      <div class="about-card">
-        <i class="fa-solid fa-lightbulb"></i>
-        <h3>My Values</h3>
-        <p>
-          Honesty, respect, teamwork, humility, continuous
-          learning and helping others grow.
-        </p>
-      </div>
-
-      <div class="about-card">
-        <i class="fa-solid fa-rocket"></i>
-        <h3>My Vision</h3>
-        <p>
-          To embrace new challenges, explore innovation,
-          develop new skills and create a positive impact
-          professionally and personally.
-        </p>
-      </div>
-
-    </div>
-
-    <div class="about-philosophy">
-      <i class="fa-solid fa-quote-left"></i>
-      <h3>My Philosophy</h3>
-      <p>
-        Keep learning, stay humble, build meaningful connections,
-        embrace challenges, and always try to make a positive difference.
-      </p>
-    </div>
-
-  </div>
-</section>
+</html>
