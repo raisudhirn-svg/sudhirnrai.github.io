@@ -169,4 +169,157 @@
   .about-philosophy {
     padding: 25px;
   }
+  
+/* =====================================
+   MOBILE & TABLET RESPONSIVENESS
+===================================== */
+
+/* Prevent horizontal scrolling */
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Tablets */
+@media screen and (max-width: 1024px) {
+
+    section {
+        padding: 65px 5%;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .hero-image {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+/* Mobile devices */
+@media screen and (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+        color: white;
+        cursor: pointer;
+        font-size: 26px;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #172541;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        gap: 18px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        min-height: auto;
+        padding-top: 50px;
+    }
+
+    .hero-image {
+        width: 190px;
+        height: 190px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .about-intro {
+        padding: 22px;
+    }
+
+    .about-philosophy {
+        padding: 25px;
+    }
+}
+
+/* Small mobile devices */
+@media screen and (max-width: 480px) {
+
+    .navbar {
+        padding: 12px 16px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero-image {
+        width: 160px;
+        height: 160px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .about-heading h2 {
+        font-size: 30px;
+    }
+
+    .about-intro h3 {
+        font-size: 23px;
+    }
+
+    .about-card {
+        padding: 22px;
+    }
+
+    .social-links {
+        gap: 10px;
+    }
+}
+
 }
