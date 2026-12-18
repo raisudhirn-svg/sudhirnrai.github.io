@@ -42,36 +42,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Close menu after selecting a navigation link
         navMenu.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                navMenu.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
-                menuToggle.textContent = "☰";
-            });
+            link.addEventListener("click",closeMenu);
         });
 
         // Close menu when clicking outside
-        document.addEventListener("click", (event) => {
+        document.addEventListener("click", event => {
             if (
                 !menuToggle.contains(event.target) &&
                 !navMenu.contains(event.target)
             ) {
-                navMenu.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.textContent = "☰";
+                closeMenu();
             }
         });
 
         // Close menu with Escape key
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
-                navMenu.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.textContent = "☰";
-            }
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeMenu();
         });
     }
 
