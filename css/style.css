@@ -744,4 +744,147 @@ button:focus-visible {
     .profile-details h3 {
         font-size: 14px;
     }
+   
+/* =========================================
+   FUNTIEMUSIC - YOUTUBE PLAYLIST
+========================================= */
+
+.music-section {
+    padding: 75px 5%;
+    background: linear-gradient(135deg, #101a31, #172541);
+}
+
+.music-section .about-heading h2 {
+    color: #fff;
+}
+
+.music-section .about-heading h2 span {
+    color: #06b6d4;
+}
+
+.music-section .about-heading p {
+    color: #cbd5e1;
+}
+
+.music-player {
+    max-width: 850px;
+    margin: 0 auto 40px;
+    padding: 15px;
+    border-radius: 18px;
+    background: #1c2b49;
+    border: 1px solid rgba(6,182,212,.25);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.music-player-placeholder {
+    text-align: center;
+    padding: 55px 15px;
+    color: #cbd5e1;
+}
+
+.music-player-placeholder i {
+    font-size: 55px;
+    color: #ff4545;
+    margin-bottom: 15px;
+}
+
+.music-player-placeholder h3 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+.music-player iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+}
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.music-card {
+    overflow: hidden;
+    background: #1c2b49;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px;
+    transition: .3s ease;
+}
+
+.music-card:hover {
+    transform: translateY(-6px);
+    border-color: #06b6d4;
+    box-shadow: 0 12px 30px rgba(6,182,212,.15);
+}
+
+.music-thumbnail {
+    position: relative;
+    cursor: pointer;
+    aspect-ratio: 16 / 9;
+    background: #101a31;
+}
+
+.music-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.music-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,0,0,.9);
+    color: white;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.music-card-content {
+    padding: 18px;
+}
+
+.music-card-content h3 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.music-card-content p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.music-card.active {
+    border-color: #06b6d4;
+}
+
+@media(max-width: 768px) {
+    .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media(max-width: 480px) {
+    .music-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .music-section {
+        padding: 55px 5%;
+    }
+}
+
 }
