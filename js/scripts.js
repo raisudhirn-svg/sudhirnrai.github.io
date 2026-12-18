@@ -1,21 +1,21 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =====================================
-    // MOBILE NAVIGATION
-    // =====================================
-
+    // Mobile navigation
     const menuToggle = document.querySelector(".menu-toggle");
     const navMenu = document.querySelector(".nav-menu");
 
     if (menuToggle && navMenu) {
 
-        menuToggle.setAttribute("role", "button");
-        menuToggle.setAttribute("tabindex", "0");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-        menuToggle.setAttribute("aria-expanded", "false");
+        const closeMenu = () => {
+            navMenu.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+            menuToggle.textContent = "☰";
+        };
 
-        const toggleMenu = () => {
+        menuToggle.addEventListener("click", () => {
+
             const isOpen = navMenu.classList.toggle("active");
 
             menuToggle.setAttribute(
@@ -29,23 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             menuToggle.textContent = isOpen ? "✕" : "☰";
-        };
-
-        menuToggle.addEventListener("click", toggleMenu);
-
-        menuToggle.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                toggleMenu();
-            }
         });
 
-        // Close menu after selecting a navigation link
         navMenu.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click",closeMenu);
+            link.addEventListener("click", closeMenu);
         });
 
-        // Close menu when clicking outside
         document.addEventListener("click", event => {
             if (
                 !menuToggle.contains(event.target) &&
@@ -55,35 +44,30 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Close menu with Escape key
         document.addEventListener("keydown", event => {
-            if (event.key === "Escape") closeMenu();
+            if (event.key === "Escape") {
+                closeMenu();
+            }
         });
     }
 
-    // =====================================
-    // DYNAMIC COPYRIGHT YEAR
-    // =====================================
+    // Automatic copyright year
+    const year = document.getElementById("year");
 
-    const yearElement = document.getElementById("year");
-
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
+    if (year) {
+        year.textContent = new Date().getFullYear();
     }
 
-    // =====================================
-    // SMOOTH SCROLLING
-    // =====================================
-
+    // Smooth scrolling for existing page sections
     document.querySelectorAll('a[href^="#"]').forEach(link => {
 
         link.addEventListener("click", event => {
 
-            const targetId = link.getAttribute("href");
+            const id = link.getAttribute("href");
 
-            if (targetId === "#") return;
+            if (id === "#") return;
 
-            const target = document.querySelector(targetId);
+            const target = document.querySelector(id);
 
             if (target) {
                 event.preventDefault();
