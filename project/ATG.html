@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a31">
+  <title>ATG Experience | Sudhirn Rai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#f4f7ff;color:#172554;font-family:Poppins,Arial,sans-serif;line-height:1.7}
+    a{color:inherit} .topbar{background:#101a31;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .brand{font-weight:700;text-decoration:none;font-size:20px} .navlinks{display:flex;gap:18px;flex-wrap:wrap} .navlinks a{color:#e2e8f0;text-decoration:none;font-size:14px}
+    .wrap{max-width:1000px;margin:0 auto;padding:48px 22px 65px} .back{display:inline-block;text-decoration:none;color:#3949ab;font-weight:600;margin-bottom:26px}
+    .hero{background:linear-gradient(120deg,#172554,#3949ab);color:white;border-radius:22px;padding:35px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;box-shadow:0 12px 30px rgba(30,50,100,.15)}
+    .logo-box{background:#fff;border-radius:18px;width:150px;height:115px;display:flex;align-items:center;justify-content:center;padding:12px;flex:0 0 150px}
+    .logo-box img{max-width:100%;max-height:100%;object-fit:contain} .logo-fallback{display:none;background:#eef2ff;color:#273b8f;border-radius:14px;width:80px;height:80px;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+    .eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#c7d2fe} h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:8px 0} .strap{color:#e0e7ff;margin:0}
+    .employer{display:inline-block;margin-top:14px;background:rgba(255,255,255,.13);padding:6px 12px;border-radius:30px;font-size:13px}
+    .panel{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:28px;margin-top:22px;box-shadow:0 6px 22px rgba(30,50,100,.05)}
+    h2{margin:0 0 12px;font-size:23px} p{color:#52627a;margin:0} ul{padding-left:22px;margin:12px 0 0;color:#52627a} li{padding:5px 0}
+    .skills{color:#3949ab;font-weight:600} .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-block;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600;background:#3949ab;color:white}
+    .btn.secondary{background:#e8edff;color:#273b8f} footer{text-align:center;background:#101a31;color:#cbd5e1;padding:22px;font-size:13px}
+    @media(max-width:600px){.wrap{padding:30px 15px 45px}.hero{padding:24px}.logo-box{width:112px;height:90px;flex-basis:112px}.panel{padding:22px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Sudhirn Rai.</a>
+    <nav class="navlinks" aria-label="Project navigation">
+      <a href="../index.html">Home</a>
+      <a href="index.html">All Projects</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <a class="back" href="index.html">← Back to Projects</a>
+    <section class="hero">
+      <div class="logo-box">
+        <img src="../images/atg.jpg" alt="ATG logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <span class="logo-fallback">ATG</span>
+      </div>
+      <div>
+        <span class="eyebrow">PROFESSIONAL EXPERIENCE</span>
+        <h1>ATG</h1>
+        <p class="strap">Quality Assurance · Software testing</p>
+        <span class="employer">ATG</span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Project overview</h2>
+      <p>Quality assurance and software testing engagement in a digital product environment. This page intentionally keeps the project description at a high level until the exact product scope and responsibilities are confirmed.</p>
+    </section>
+    <section class="panel">
+      <h2>Quality assurance contributions</h2>
+      <ul>
+          <li>Reviewing requirements and clarifying expected behaviour.</li>
+          <li>Preparing and executing functional test scenarios.</li>
+          <li>Performing regression and integration checks.</li>
+          <li>Reporting, tracking and retesting defects.</li>
+          <li>Working with delivery and development teams to support release quality.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Tools, technologies &amp; domain</h2>
+      <p class="skills">Add the tools, platforms and test frameworks used on this engagement once confirmed.</p>
+    </section>
+    <div class="actions">
+      <a class="btn" href="index.html">← Back to Projects</a>
+      <a class="btn secondary" href="../index.html">⌂ Back to Main Portfolio</a>
+    </div>
+  </main>
+  <footer>© <span id="year"></span> Sudhirn Rai. All Rights Reserved.</footer>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
