@@ -86,19 +86,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const favouriteVideos = [
     {
-        title: "My Favourite Song 1",
+        title: "Hotel California",
         description: "A song I love listening to.",
-        url: "https://www.youtube.com/watch?v=VIDEO_ID_1"
+        url: "https://www.youtube.com/watch?v=1tH7HnGxcNc"
     },
     {
-        title: "My Favourite Song 2",
+        title: " Despacito ft. Daddy Yankee",
         description: "One of my all-time favourites.",
-        url: "https://www.youtube.com/watch?v=VIDEO_ID_2"
+        url: "https://www.youtube.com/watch?v=kJQP7kiw5Fk"
     },
     {
-        title: "My Favourite Song 3",
+        title: "Khaled - Didi",
         description: "A song worth listening to again.",
-        url: "https://www.youtube.com/watch?v=VIDEO_ID_3"
+        url: "https://www.youtube.com/watch?v=tTcnIYYeZI8"
     }
 ];
 
