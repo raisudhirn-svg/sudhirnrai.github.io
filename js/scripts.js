@@ -80,4 +80,131 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+// =========================================
+// FUNTIEMUSIC - YOUTUBE PLAYLIST
+// =========================================
+
+const favouriteVideos = [
+    {
+        title: "My Favourite Song 1",
+        description: "A song I love listening to.",
+        url: "https://www.youtube.com/watch?v=VIDEO_ID_1"
+    },
+    {
+        title: "My Favourite Song 2",
+        description: "One of my all-time favourites.",
+        url: "https://www.youtube.com/watch?v=VIDEO_ID_2"
+    },
+    {
+        title: "My Favourite Song 3",
+        description: "A song worth listening to again.",
+        url: "https://www.youtube.com/watch?v=VIDEO_ID_3"
+    }
+];
+
+const musicGrid = document.getElementById("musicGrid");
+const musicPlayer = document.getElementById("musicPlayer");
+
+function getYoutubeId(url) {
+    try {
+        const parsedUrl = new URL(url);
+        const host = parsedUrl.hostname.replace(/^www\./, "");
+
+        if (host === "youtu.be") {
+            return parsedUrl.pathname.split("/")[1];
+        }
+
+        if (
+            host === "youtube.com" ||
+            host === "m.youtube.com" ||
+            host === "music.youtube.com"
+        ) {
+            if (parsedUrl.pathname === "/watch") {
+                return parsedUrl.searchParams.get("v");
+            }
+
+            const match = parsedUrl.pathname.match(
+                /^\/(?:embed|shorts)\/([^/?]+)/
+            );
+
+            return match ? match[1] : null;
+        }
+    } catch (error) {
+        return null;
+    }
+
+    return null;
+}
+
+function playMusic(videoId, selectedCard) {
+    if (!videoId) return;
+
+    musicPlayer.innerHTML = `
+        <iframe
+            src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0"
+            title="Favourite YouTube video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    `;
+
+    document.querySelectorAll(".music-card").forEach(card => {
+        card.classList.remove("active");
+    });
+
+    selectedCard.classList.add("active");
+
+    musicPlayer.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+if (musicGrid && musicPlayer) {
+
+    favouriteVideos.forEach(video => {
+
+        const videoId = getYoutubeId(video.url);
+
+        if (!videoId) return;
+
+        const card = document.createElement("article");
+        card.className = "music-card";
+
+        card.innerHTML = `
+            <div class="music-thumbnail" role="button"
+                 tabindex="0" aria-label="Play ${video.title}">
+                <img
+                    src="https://img.youtube.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg"
+                    alt="${video.title}"
+                    loading="lazy">
+                <span class="music-play-icon">
+                    <i class="fa-solid fa-play"></i>
+                </span>
+            </div>
+
+            <div class="music-card-content">
+                <h3>${video.title}</h3>
+                <p>${video.description}</p>
+            </div>
+        `;
+
+        const thumbnail = card.querySelector(".music-thumbnail");
+
+        thumbnail.addEventListener("click", () => {
+            playMusic(videoId, card);
+        });
+
+        thumbnail.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                playMusic(videoId, card);
+            }
+        });
+
+        musicGrid.appendChild(card);
+    });
+}
+
 });
